@@ -3,11 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiAppLogin.Login"
              Title="Login">
-    
+
     <VerticalStackLayout 
         VerticalOptions="Center"
         Spacing="10"
-        Padding="10">        
+        Padding="10">
 
         <Label 
             Text="Sistema de Login"
@@ -17,10 +17,10 @@
             HorizontalOptions="Center" />
 
         <Label Text="Usuário" />
-        <Entry x:Name="txt.usuario" />
+        <Entry x:Name="txt_usuario" Placeholder="Usuário" />
 
         <Label Text="Senha" />
-        <Entry x:Name="txt_senha" IsPassword="True" />
+        <Entry x:Name="txt_senha" Placeholder="Senha" IsPassword="True" />
 
         <Button Text="Entrar" 
                 Clicked="Button_Clicked"

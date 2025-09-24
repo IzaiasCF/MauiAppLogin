@@ -1,4 +1,5 @@
-﻿namespace MauiAppLogin
+﻿
+namespace MauiAppLogin
 {
     public partial class App : Application
     {
@@ -20,5 +21,14 @@
 
         }
 
+        internal class Current
+        {
+            public static Protegida MainPage { get; internal set; }
+
+            public static implicit operator Current(Protegida v)
+            {
+                throw new NotImplementedException();
+            }
+        }
     } // Fecha Classe
 } // Fecha NameSpace
