@@ -7,6 +7,22 @@ namespace MauiAppLogin
         {
             InitializeComponent();
 
+            string? usuario_logado = null;
+
+            Task.Run(async () =>
+            {
+                usuario_logado = await SecureStorage.Default.GetAsync("usuario_logado");
+
+                if(usuario_logado == null)
+                {
+                    MainPage = new Login();
+                }
+                else 
+                {
+                    MainPage = new Protegida();
+                }
+            });
+
             MainPage = new Login();
         }
 
@@ -18,17 +34,6 @@ namespace MauiAppLogin
             window.Height = 700;
 
             return window;
-
-        }
-
-        internal class Current
-        {
-            public static Protegida MainPage { get; internal set; }
-
-            public static implicit operator Current(Protegida v)
-            {
-                throw new NotImplementedException();
-            }
-        }
+       }
     } // Fecha Classe
 } // Fecha NameSpace
